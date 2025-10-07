@@ -1,0 +1,22 @@
+import pygame,pyautogui
+WIDTH,HEIGHT=pyautogui.size()
+pygame.init()
+bg=pygame.display.set_mode((WIDTH,HEIGHT))
+title="basic moving"
+pygame.display.set_caption(title)
+sift=pygame.image.load("ship1.png")
+bg1=pygame.transform.scale(pygame.image.load("space 2.png"),(WIDTH,HEIGHT))
+
+class Rocket():
+    def __init__(self,x,y,image):
+        self.image=image
+        self.rect=self.image.get_rect()
+        self.rect.x=x
+        self.rect.y=y
+run=True
+while run==True:
+    bg.blit(bg1,(0,0))
+    for event in pygame.event.get():
+        if event.type==pygame.QUIT:
+            run=False
+    pygame.display.update()        
